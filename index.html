@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Security headers via meta -->
+  <!-- Blocks clickjacking: page cannot be embedded in an iframe -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com;
+                 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+                 font-src https://fonts.gstatic.com;
+                 img-src 'self' data: https://placehold.co;
+                 connect-src 'none';
+                 frame-src 'none';
+                 object-src 'none';
+                 base-uri 'self';
+                 frame-ancestors 'none';">
+  <!-- Prevents URL leaking to external sites via Referer header -->
+  <meta name="referrer" content="strict-origin">
+  <!-- Prevents MIME-type sniffing attacks (enforced by server, declared here as intent) -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <title>Dr. Guilherme Ogawa | Especialista em Rizartrose em Londrina-PR</title>
+  <meta name="description" content="Consulta especializada em Cirurgia da Mão com foco em Rizartrose. Avaliação individualizada, tratamento conservador e cirúrgico com protocolo WALANT. Clínica OMN, Londrina-PR.">
+  <meta property="og:title" content="Dr. Guilherme Ogawa | Rizartrose em Londrina">
+  <meta property="og:description" content="Avaliação especializada em Rizartrose na Clínica OMN, Londrina-PR.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Cormorant (serif headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            /* Brand palette — extracted from guilhermeogawa.com.br + brief.
+               #32373c confirmed via CSS inspection (buttons, accents).
+               Institutional teal-navy and accent gold derived from visual
+               identity described in brief ("azul-petróleo" + "dourado/bronze"). */
+            inst:     '#1e3d55', /* azul-petróleo institucional */
+            'inst-dk':'#142c3e', /* versão mais escura (CTA, footer) */
+            'inst-lt':'#2a5472', /* versão mais clara (hover) */
+            accent:   '#b8935a', /* dourado/bronze accent */
+            'acc-lt': '#c9a97a', /* accent hover */
+            dark:     '#32373c', /* cinza escuro confirmado */
+            body:     '#f8f7f4', /* off-white quente */
+            'body-alt':'#eeecea',/* off-white alternativo */
+            muted:    '#6b6b6b', /* texto secundário */
+            'muted-lt':'#9a9a9a',/* texto terciário */
+          },
+          fontFamily: {
+            serif: ['"Cormorant"', 'Georgia', 'serif'],
+            sans:  ['Inter', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            tight: '-0.03em',
+          },
+          lineHeight: {
+            body: '1.75',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- JSON-LD: Physician schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    "name": "Dr. Guilherme Ogawa",
+    "medicalSpecialty": "Cirurgia da Mão",
+    "identifier": [
+      { "@type": "PropertyValue", "name": "CRM", "value": "CRM-PR XXXXX" },
+      { "@type": "PropertyValue", "name": "RQE Cirurgia da Mão", "value": "24943" },
+      { "@type": "PropertyValue", "name": "RQE Ortopedia", "value": "24606" }
+    ],
+    "memberOf": [
+      { "@type": "MedicalOrganization", "name": "SBCM — Sociedade Brasileira de Cirurgia da Mão" },
+      { "@type": "MedicalOrganization", "name": "SBOT" },
+      { "@type": "MedicalOrganization", "name": "ASSH — American Society for Surgery of the Hand" }
+    ],
+    "worksFor": {
+      "@type": "MedicalClinic",
+      "name": "Clínica OMN",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Adhemar Pereira de Barros, 1500",
+        "addressLocality": "Londrina",
+        "addressRegion": "PR",
+        "addressCountry": "BR"
+      },
+      "telephone": "+554333224519"
+    }
+  }
+  </script>
+
+  <style>
+    /* ===== BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8f7f4;
+      color: #32373c;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-serif {
+      font-family: 'Cormorant', Georgia, serif;
+    }
+
+    /* ===== LAYERED SHADOWS (brand system) ===== */
+    .shadow-card {
+      box-shadow:
+        0 1px 2px rgba(30, 61, 85, 0.04),
+        0 4px 12px rgba(30, 61, 85, 0.07),
+        0 12px 32px rgba(30, 61, 85, 0.06);
+    }
+    .shadow-hero-img {
+      box-shadow:
+        0 4px 8px rgba(30, 61, 85, 0.08),
+        0 16px 40px rgba(30, 61, 85, 0.12),
+        0 40px 80px rgba(30, 61, 85, 0.08);
+    }
+    .hero-img { max-height: 260px; }
+    @media (min-width: 640px) { .hero-img { max-height: 380px; } }
+    @media (min-width: 1024px) { .hero-img { max-height: 480px; } }
+    .shadow-form {
+      box-shadow:
+        0 4px 8px rgba(0,0,0,0.08),
+        0 16px 48px rgba(0,0,0,0.16),
+        0 40px 80px rgba(0,0,0,0.10);
+    }
+
+    /* ===== ACCORDION (FAQ) ===== */
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary .chevron { transition: transform 0.25s ease; }
+    details[open] summary .chevron { transform: rotate(180deg); }
+    details[open] { background-color: #fff; }
+
+    /* ===== MOBILE MENU ===== */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    /* ===== FOCUS STATES ===== */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid #b8935a;
+      outline-offset: 2px;
+    }
+
+    /* ===== FLOATING WHATSAPP ===== */
+    #wa-float {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #wa-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+    #wa-float:active { transform: scale(0.95); }
+
+    /* ===== BTN BASE STATES ===== */
+    .btn-inst {
+      background-color: #1e3d55;
+      color: #fff;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-inst:hover  { background-color: #142c3e; }
+    .btn-inst:active { transform: scale(0.97); }
+
+    .btn-outline-inst {
+      border: 1.5px solid #1e3d55;
+      color: #1e3d55;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-outline-inst:hover  { background-color: #1e3d55; color: #fff; }
+    .btn-outline-inst:active { transform: scale(0.97); }
+
+    /* ===== SUBTLE GRAIN TEXTURE (SVG filter) ===== */
+    .grain-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* ===== SECTION DIVIDER ===== */
+    .acc-bar {
+      width: 40px;
+      height: 3px;
+      background-color: #b8935a;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+
+<body class="bg-body font-sans">
+
+  <!-- ========================================================
+       FLOATING WHATSAPP BUTTON (todas as seções)
+  ======================================================== -->
+  <a id="wa-float"
+     href="https://wa.me/5543988257622"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Agendar pelo WhatsApp"
+     class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg"
+     style="background-color:#25D366; box-shadow:0 4px 16px rgba(37,211,102,0.4),0 8px 32px rgba(0,0,0,0.15);">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ========================================================
+       1. NAVBAR — sticky, fundo branco
+  ======================================================== -->
+  <nav id="navbar" class="sticky top-0 z-40 bg-white border-b border-gray-100"
+       style="box-shadow:0 1px 3px rgba(30,61,85,0.06),0 4px 12px rgba(30,61,85,0.04);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center h-14">
+        <div class="flex flex-col leading-tight">
+          <span class="font-serif text-inst font-semibold text-base tracking-tight">
+            Dr. Guilherme Ogawa
+          </span>
+          <span class="text-muted" style="font-size:0.65rem; letter-spacing:0.02em;">
+            Cirurgião de Mão&ensp;|&ensp;CRM-PR XXXXX&ensp;|&ensp;RQE 24943
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================
+       2. HERO
+  ======================================================== -->
+  <section id="hero" class="bg-body">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+        <!-- Texto -->
+        <div class="order-2 lg:order-1">
+          <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-5" style="letter-spacing:0.12em;">
+            Especialista em Cirurgia da Mão - Londrina-PR
+          </p>
+          <h1 class="font-serif text-inst text-3xl sm:text-4xl lg:text-[2.6rem] xl:text-5xl font-bold leading-tight mb-6"
+              style="letter-spacing:-0.02em; line-height:1.2;">
+            Dor na base do polegar que não passa? Pode ser Rizartrose, e existe um caminho para o alívio.
+          </h1>
+          <p class="text-muted text-base lg:text-lg mb-8" style="line-height:1.78;">
+            A dor na base do seu polegar pode ter solução. Tratamentos modernos e especializados para a Rizartrose. Recupere a força do seu polegar e a liberdade para as tarefas do dia a dia.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 mb-6">
+            <a href="https://wa.me/5543988257622" target="_blank" rel="noopener noreferrer"
+               class="btn-inst inline-flex items-center justify-center gap-2 font-medium px-7 py-3.5 rounded-md text-center text-sm lg:text-base">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Agendar avaliação pelo WhatsApp
+            </a>
+            <a href="#rizartrose"
+               class="btn-outline-inst font-medium px-7 py-3.5 rounded-md text-center text-sm lg:text-base">
+              Entender o que é Rizartrose
+            </a>
+          </div>
+          <p class="text-xs text-muted-lt">
+            CRM-PR XXXXX&ensp;|&ensp;RQE 24943 — Especialista em Cirurgia da Mão
+          </p>
+        </div>
+
+        <!-- Foto -->
+        <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-xs sm:max-w-sm lg:max-w-md">
+            <!-- TODO: substituir por foto profissional do Dr. Ogawa -->
+            <img src="images/Image%201%20-%20Hero%20Section.webp"
+                 alt="Dr. Guilherme Ogawa — Cirurgião de Mão em Londrina"
+                 class="w-full rounded-lg object-cover shadow-hero-img hero-img"
+                 style="object-position:top;">
+            <!-- Subtle color treatment -->
+            <div class="absolute inset-0 rounded-lg pointer-events-none"
+                 style="background:linear-gradient(to top, rgba(30,61,85,0.08) 0%, transparent 60%);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       3. SEÇÃO SINTOMAS
+  ======================================================== -->
+  <section id="sintomas" class="bg-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-12">
+        <div class="acc-bar mx-auto"></div>
+        <h2 class="font-serif text-inst text-3xl sm:text-4xl lg:text-5xl font-bold"
+            style="letter-spacing:-0.02em;">
+          Você se reconhece em alguma dessas situações?
+        </h2>
+      </div>
+
+      <!-- Grid 3×2 (desktop) / 1 col (mobile) -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+
+        <!-- Card 1 -->
+        <div class="bg-body rounded-lg p-6 flex gap-4 items-start shadow-card hover:shadow-md transition-shadow duration-200">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(30,61,85,0.08);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <p class="text-dark text-sm" style="line-height:1.75;">Dores constantes na base do polegar, que atrapalha nas atividades diárias.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-body rounded-lg p-6 flex gap-4 items-start shadow-card hover:shadow-md transition-shadow duration-200">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(30,61,85,0.08);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 11V6a2 2 0 00-2-2v0a2 2 0 00-2 2v0M14 10V4a2 2 0 00-2-2v0a2 2 0 00-2 2v2M10 10.5V6a2 2 0 00-2-2v0a2 2 0 00-2 2v8a6 6 0 006 6h2a6 6 0 006-6v-3a2 2 0 00-2-2v0a2 2 0 00-2 2"/>
+            </svg>
+          </div>
+          <p class="text-dark text-sm" style="line-height:1.75;">Dificuldade para segurar objetos pequenos - eles escapam da mão.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-body rounded-lg p-6 flex gap-4 items-start shadow-card hover:shadow-md transition-shadow duration-200">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(30,61,85,0.08);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <p class="text-dark text-sm" style="line-height:1.75;">Dor na base do polegar que piora à noite ou ao acordar.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-body rounded-lg p-6 flex gap-4 items-start shadow-card hover:shadow-md transition-shadow duration-200">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(30,61,85,0.08);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <p class="text-dark text-sm" style="line-height:1.75;">Você já fez fisioterapia, usou órtese, tomou anti-inflamatório - e a dor voltou.</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-body rounded-lg p-6 flex gap-4 items-start shadow-card hover:shadow-md transition-shadow duration-200">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(30,61,85,0.08);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+          </div>
+          <p class="text-dark text-sm" style="line-height:1.75;">Uma saliência começou a aparecer na base do polegar.</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-body rounded-lg p-6 flex gap-4 items-start shadow-card hover:shadow-md transition-shadow duration-200">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(30,61,85,0.08);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <p class="text-dark text-sm" style="line-height:1.75;">Tarefas simples como costurar, cozinhar ou digitar ficaram dolorosas.</p>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <p class="text-muted italic text-sm lg:text-base mb-8 max-w-xl mx-auto" style="line-height:1.75;">
+          "Se você se identificou com algum destes sintomas, vale a pena uma avaliação com um especialista em Cirurgia da Mão."
+        </p>
+        <a href="https://wa.me/5543988257622" target="_blank" rel="noopener noreferrer"
+           class="btn-inst inline-flex items-center gap-2 font-medium px-7 py-3.5 rounded-md text-sm lg:text-base">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Quero agendar uma avaliação
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       4. O QUE É RIZARTROSE
+  ======================================================== -->
+  <section id="rizartrose" class="bg-body py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- Texto -->
+        <div>
+          <div class="acc-bar"></div>
+          <h2 class="font-serif text-inst text-3xl sm:text-4xl lg:text-5xl font-bold mb-7"
+              style="letter-spacing:-0.02em; line-height:1.25;">
+            Rizartrose: o que está acontecendo na sua mão
+          </h2>
+          <div class="space-y-5 text-muted" style="line-height:1.78;">
+            <p>
+              A rizartrose é a artrose da articulação que fica na base do polegar, chamada articulação trapézio-metacarpal. Com o tempo, a cartilagem dessa região se desgasta, gerando dor, perda de força e dificuldade em movimentos do dia a dia.
+            </p>
+            <p>
+              É uma condição mais comum em mulheres após os 50 anos e tende a evoluir gradualmente. Por isso, quanto mais cedo for avaliada, mais opções de tratamento podem estar disponíveis.
+            </p>
+            <p class="font-semibold text-inst text-base">
+              O diagnóstico correto e precoce amplia as possibilidades de tratamento, potencialmente sem cirurgia.
+            </p>
+          </div>
+        </div>
+
+        <!-- Ilustração -->
+        <div class="flex justify-center">
+          <!-- TODO: ilustração anatômica -->
+          <div class="relative w-full max-w-xs sm:max-w-sm">
+            <img src="images/Ilustra%C3%A7%C3%A3o%20anat%C3%B4mica.webp"
+                 alt="Ilustração anatômica da articulação trapézio-metacarpal"
+                 class="w-full rounded-lg shadow-card object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       5. SOBRE O DR. OGAWA
+  ======================================================== -->
+  <section id="sobre" class="bg-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+
+        <!-- Foto -->
+        <div class="flex justify-center">
+          <!-- TODO: foto profissional -->
+          <div class="relative w-full max-w-56 sm:max-w-xs">
+            <img src="images/Image%202%20-%20Se%C3%A7%C3%A3o%20sobre%20mim.webp"
+                 alt="Dr. Guilherme Ogawa — Cirurgião de Mão"
+                 class="w-full rounded-lg shadow-hero-img object-cover">
+            <div class="absolute inset-0 rounded-lg pointer-events-none"
+                 style="background:linear-gradient(to top, rgba(30,61,85,0.06) 0%, transparent 60%);"></div>
+          </div>
+        </div>
+
+        <!-- Texto -->
+        <div>
+          <div class="acc-bar"></div>
+          <h2 class="font-serif text-inst text-3xl sm:text-4xl lg:text-5xl font-bold mb-2"
+              style="letter-spacing:-0.02em; line-height:1.25;">
+            Quem vai cuidar de você
+          </h2>
+          <p class="text-accent font-medium text-sm mb-7" style="letter-spacing:0.02em;">
+            Dr. Guilherme Ogawa&ensp;|&ensp;CRM-PR XXXXX&ensp;|&ensp;RQE 24943
+          </p>
+
+          <div class="space-y-4 text-muted mb-8" style="line-height:1.78;">
+            <p>
+              Sou especialista em Cirurgia da Mão, com mais de 16 anos de dedicação exclusiva à medicina, formado pela Universidade Estadual de Londrina (UEL) e com residências em Ortopedia e Traumatologia e em Cirurgia da Mão e Microcirurgia pela Santa Casa de Misericórdia de São Paulo.
+            </p>
+            <p>
+              Atuo na Clínica OMN, em Londrina, onde me dedico ao diagnóstico e tratamento de doenças da mão e do punho, com atenção especial à Rizartrose, uma das condições que mais acompanho em consultório.
+            </p>
+            <p>
+              Meu compromisso é oferecer uma avaliação individualizada, esclarecer todas as suas dúvidas e, junto com você, definir o melhor caminho de tratamento para o seu caso.
+            </p>
+          </div>
+
+          <!-- Formação -->
+          <div class="border-t border-gray-100 pt-6">
+            <p class="text-xs font-semibold uppercase tracking-widest text-muted-lt mb-4">Formação</p>
+            <ul class="space-y-3">
+              <li class="flex gap-3 items-start text-sm text-muted" style="line-height:1.7;">
+                <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Graduação em Medicina pela Universidade Estadual de Londrina (UEL)
+              </li>
+              <li class="flex gap-3 items-start text-sm text-muted" style="line-height:1.7;">
+                <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Residência em Ortopedia e Traumatologia — Santa Casa de São Paulo
+              </li>
+              <li class="flex gap-3 items-start text-sm text-muted" style="line-height:1.7;">
+                <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Residência em Cirurgia da Mão e Microcirurgia — Santa Casa de São Paulo
+              </li>
+              <li class="flex gap-3 items-start text-sm text-muted" style="line-height:1.7;">
+                <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Membro titular da Sociedade Brasileira de Cirurgia da Mão (SBCM) e da American Society for Surgery of the Hand (ASSH)
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-10">
+        <a href="https://wa.me/5543988257622" target="_blank" rel="noopener noreferrer"
+           class="btn-inst inline-flex items-center gap-2 font-medium px-7 py-3.5 rounded-md text-sm lg:text-base">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar avaliação pelo WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       6. CAMINHO DO TRATAMENTO
+  ======================================================== -->
+  <section id="tratamento" class="bg-body py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-12">
+        <div class="acc-bar mx-auto"></div>
+        <h2 class="font-serif text-inst text-3xl sm:text-4xl lg:text-5xl font-bold mb-4"
+            style="letter-spacing:-0.02em;">
+          Tratamento individualizado: cada mão tem sua história
+        </h2>
+        <p class="text-muted italic text-base lg:text-lg max-w-2xl mx-auto" style="line-height:1.75;">
+          "Nem toda rizartrose precisa de cirurgia. O primeiro passo é sempre uma avaliação criteriosa."
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="bg-white rounded-lg p-8 shadow-card flex flex-col">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center mb-5 flex-shrink-0"
+               style="background:rgba(184,147,90,0.12);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+            </svg>
+          </div>
+          <div class="w-8 h-0.5 bg-accent mb-4 rounded"></div>
+          <h3 class="font-serif text-inst text-xl font-semibold mb-3">Avaliação Clínica Completa</h3>
+          <p class="text-muted text-sm flex-grow" style="line-height:1.75;">
+            Exame detalhado, análise dos exames de imagem e conversa para entender seu dia a dia, seu trabalho e suas limitações.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-lg p-8 shadow-card flex flex-col">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center mb-5 flex-shrink-0"
+               style="background:rgba(184,147,90,0.12);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </div>
+          <div class="w-8 h-0.5 bg-accent mb-4 rounded"></div>
+          <h3 class="font-serif text-inst text-xl font-semibold mb-3">
+            Tratamento Conservador
+            <span class="block text-muted-lt font-sans font-normal text-xs mt-0.5 tracking-normal" style="font-family:inherit;">(quando indicado)</span>
+          </h3>
+          <p class="text-muted text-sm flex-grow" style="line-height:1.75;">
+            Orientações, órteses, fisioterapia especializada, medicações e infiltrações podem ser suficientes em diversos casos, especialmente nas fases iniciais.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-lg p-8 shadow-card flex flex-col sm:col-span-2 lg:col-span-1">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center mb-5 flex-shrink-0"
+               style="background:rgba(184,147,90,0.12);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <div class="w-8 h-0.5 bg-accent mb-4 rounded"></div>
+          <h3 class="font-serif text-inst text-xl font-semibold mb-3">
+            Tratamento Cirúrgico
+            <span class="block text-muted-lt font-sans font-normal text-xs mt-0.5 tracking-normal" style="font-family:inherit;">(quando necessário)</span>
+          </h3>
+          <p class="text-muted text-sm flex-grow" style="line-height:1.75;">
+            Quando a cirurgia é a melhor opção, você será orientado com clareza sobre a técnica, o protocolo de conforto WALANT e todas as etapas, sem pressa e sem pressão.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="https://wa.me/5543988257622" target="_blank" rel="noopener noreferrer"
+           class="btn-inst inline-flex items-center gap-2 font-medium px-7 py-3.5 rounded-md text-sm lg:text-base">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar minha avaliação
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       7. PROTOCOLO WALANT
+  ======================================================== -->
+  <section id="walant" class="relative py-16 lg:py-24 overflow-hidden"
+           style="background-color:#1e3d55;">
+    <!-- Subtle radial gradient for depth -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
+         style="background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(42,84,114,0.6) 0%, transparent 70%), radial-gradient(ellipse 60% 40% at 80% 100%, rgba(20,44,62,0.5) 0%, transparent 70%);"></div>
+
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-5" style="letter-spacing:0.12em;">
+        Tecnologia &amp; Conforto
+      </p>
+      <div class="acc-bar mx-auto" style="background:#b8935a;"></div>
+      <h2 class="font-serif text-white text-3xl sm:text-4xl lg:text-5xl font-bold mb-6"
+          style="letter-spacing:-0.02em; line-height:1.25;">
+        Protocolo WALANT: quando a cirurgia precisa acontecer, ela pode ser mais confortável
+      </h2>
+      <p class="mb-10 text-sm lg:text-base" style="line-height:1.8; color:rgba(255,255,255,0.80);">
+        WALANT é a sigla para <em>Wide Awake Local Anesthesia No Tourniquet</em> — uma abordagem moderna em que a cirurgia da mão é realizada com o paciente acordado, usando apenas anestesia local, sem necessidade de anestesia geral, sedação pesada ou garrote no braço.
+      </p>
+
+      <!-- Benefícios — grid 2 cols, 5º item full-width -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 text-left">
+        <div class="flex gap-3 items-start rounded-lg p-4" style="background:rgba(255,255,255,0.08);">
+          <svg class="flex-shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="text-sm" style="line-height:1.65; color:rgba(255,255,255,0.90);">Sem anestesia geral</span>
+        </div>
+        <div class="flex gap-3 items-start rounded-lg p-4" style="background:rgba(255,255,255,0.08);">
+          <svg class="flex-shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="text-sm" style="line-height:1.65; color:rgba(255,255,255,0.90);">Sem necessidade de jejum prolongado</span>
+        </div>
+        <div class="flex gap-3 items-start rounded-lg p-4" style="background:rgba(255,255,255,0.08);">
+          <svg class="flex-shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="text-sm" style="line-height:1.65; color:rgba(255,255,255,0.90);">Recuperação tipicamente mais ágil</span>
+        </div>
+        <div class="flex gap-3 items-start rounded-lg p-4" style="background:rgba(255,255,255,0.08);">
+          <svg class="flex-shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="text-sm" style="line-height:1.65; color:rgba(255,255,255,0.90);">O paciente conversa com o cirurgião durante o procedimento</span>
+        </div>
+        <!-- 5º item ocupa largura total — encerra a lista com destaque -->
+        <div class="flex gap-3 items-start rounded-lg p-4 sm:col-span-2" style="background:rgba(255,255,255,0.08);">
+          <svg class="flex-shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="text-sm" style="line-height:1.65; color:rgba(255,255,255,0.90);">Alta no mesmo dia na maioria dos casos</span>
+        </div>
+      </div>
+
+      <p class="text-sm italic" style="line-height:1.7; color:rgba(255,255,255,0.55);">
+        A indicação do protocolo depende de cada caso e será avaliada individualmente em consulta.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       8. CLÍNICA OMN
+  ======================================================== -->
+  <section id="clinica" class="bg-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-10">
+        <div class="acc-bar mx-auto"></div>
+        <h2 class="font-serif text-inst text-3xl sm:text-4xl lg:text-5xl font-bold mb-5"
+            style="letter-spacing:-0.02em;">
+          Um espaço pensado para o seu cuidado
+        </h2>
+        <p class="text-muted text-sm lg:text-base max-w-2xl mx-auto" style="line-height:1.8;">
+          A Clínica OMN foi idealizada por três especialistas com a mesma visão: oferecer um atendimento acolhedor em um ambiente confortável, moderno e preparado para cada etapa do cuidado, da primeira consulta ao acompanhamento pós-operatório.
+        </p>
+      </div>
+
+      <!-- Galeria 2×2 -->
+      <!-- TODO: substituir por fotos reais da Clínica OMN -->
+      <div class="grid grid-cols-2 gap-3 mb-12 lg:mb-16">
+        <img src="images/Foto%20clinica%201.webp"
+             alt="Recepção da Clínica OMN" class="rounded-lg w-full object-cover shadow-card" style="aspect-ratio:3/2;">
+        <img src="images/Foto%20cl%C3%ADnica%202.webp"
+             alt="Consultório" class="rounded-lg w-full object-cover shadow-card" style="aspect-ratio:3/2;">
+        <img src="images/Foto%20clinica%203.webp"
+             alt="Sala de Procedimentos" class="rounded-lg w-full object-cover shadow-card" style="aspect-ratio:3/2;">
+        <img src="images/Foto%20clinica%204.webp"
+             alt="Área de Espera" class="rounded-lg w-full object-cover shadow-card" style="aspect-ratio:3/2;">
+      </div>
+
+      <!-- 4 Pilares -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4"
+               style="background:rgba(30,61,85,0.08);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-inst font-semibold text-base mb-1">Localização central</h3>
+          <p class="text-muted text-sm" style="line-height:1.65;">Edifício Firenze, Bela Suíça, Londrina</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4"
+               style="background:rgba(30,61,85,0.08);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-inst font-semibold text-base mb-1">Agenda organizada</h3>
+          <p class="text-muted text-sm" style="line-height:1.65;">Espera reduzida nas consultas particulares</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4"
+               style="background:rgba(30,61,85,0.08);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-inst font-semibold text-base mb-1">Equipe de apoio</h3>
+          <p class="text-muted text-sm" style="line-height:1.65;">Orientação para dúvidas e reembolso</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4"
+               style="background:rgba(30,61,85,0.08);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-inst font-semibold text-base mb-1">Acompanhamento próximo</h3>
+          <p class="text-muted text-sm" style="line-height:1.65;">Pré e pós-operatório individualizado</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       9. ATENDIMENTO PARTICULAR E REEMBOLSO
+  ======================================================== -->
+  <section id="reembolso" class="bg-body-alt py-16 lg:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="acc-bar"></div>
+      <h2 class="font-serif text-inst text-3xl sm:text-4xl lg:text-5xl font-bold mb-6"
+          style="letter-spacing:-0.02em; line-height:1.25;">
+        Consulta particular com possibilidade de reembolso pelo seu plano
+      </h2>
+      <p class="text-muted text-sm lg:text-base mb-8" style="line-height:1.8;">
+        Atendo como particular e também pela Unimed. Se você tem Bradesco Saúde, SulAmérica, Amil ou outro plano, cheque com nossa secretaria se é possível utilizar o benefício de reembolso da sua operadora para a consulta particular — mantendo a agilidade do atendimento particular e sendo atendido com o mesmo cuidado.
+      </p>
+
+      <ul class="space-y-3 mb-8">
+        <li class="flex gap-3 items-start text-sm text-muted" style="line-height:1.75;">
+          <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          Agenda com disponibilidade reduzida para consultas particulares
+        </li>
+        <li class="flex gap-3 items-start text-sm text-muted" style="line-height:1.75;">
+          <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          Nossa equipe orienta todo o processo de reembolso do seu plano
+        </li>
+        <li class="flex gap-3 items-start text-sm text-muted" style="line-height:1.75;">
+          <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          Emissão de nota fiscal e documentação necessária
+        </li>
+        <li class="flex gap-3 items-start text-sm text-muted" style="line-height:1.75;">
+          <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          Atendimento acolhedor do primeiro contato ao pós-consulta
+        </li>
+      </ul>
+
+      <p class="text-muted-lt italic text-xs mb-8" style="line-height:1.7;">
+        Consulte seu plano sobre as condições e valores de reembolso da sua categoria.
+      </p>
+
+      <div class="text-center">
+        <a href="https://wa.me/5543988257622" target="_blank" rel="noopener noreferrer"
+           class="btn-inst inline-flex items-center gap-2 font-medium px-7 py-3.5 rounded-md text-sm lg:text-base">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar com a equipe sobre reembolso
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       10. FAQ — Accordion HTML puro (<details>/<summary>)
+  ======================================================== -->
+  <section id="faq" class="bg-white py-16 lg:py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-10">
+        <div class="acc-bar mx-auto"></div>
+        <h2 class="font-serif text-inst text-3xl sm:text-4xl lg:text-5xl font-bold"
+            style="letter-spacing:-0.02em;">
+          Perguntas frequentes sobre Rizartrose
+        </h2>
+      </div>
+
+      <div class="space-y-2">
+
+        <details class="rounded-lg border border-gray-100 shadow-card overflow-hidden">
+          <summary class="flex items-center justify-between px-6 py-5 font-medium text-dark text-sm select-none hover:bg-body transition-colors duration-150">
+            <span>Rizartrose tem cura?</span>
+            <svg class="chevron flex-shrink-0 ml-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="px-6 pb-5 pt-1 text-muted text-sm border-t border-gray-100" style="line-height:1.78;">
+            A rizartrose é uma condição crônica e seu tratamento foca no controle dos sintomas, na preservação da função da mão e na qualidade de vida. Com diagnóstico precoce e tratamento adequado, muitos pacientes conseguem retomar suas atividades com conforto.
+          </div>
+        </details>
+
+        <details class="rounded-lg border border-gray-100 shadow-card overflow-hidden">
+          <summary class="flex items-center justify-between px-6 py-5 font-medium text-dark text-sm select-none hover:bg-body transition-colors duration-150">
+            <span>Toda rizartrose precisa de cirurgia?</span>
+            <svg class="chevron flex-shrink-0 ml-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="px-6 pb-5 pt-1 text-muted text-sm border-t border-gray-100" style="line-height:1.78;">
+            Não. O tratamento depende do estágio da doença, da intensidade dos sintomas e do impacto no dia a dia. Em muitos casos, especialmente nas fases iniciais, o tratamento conservador é suficiente.
+          </div>
+        </details>
+
+        <details class="rounded-lg border border-gray-100 shadow-card overflow-hidden">
+          <summary class="flex items-center justify-between px-6 py-5 font-medium text-dark text-sm select-none hover:bg-body transition-colors duration-150">
+            <span>Como é feito o diagnóstico?</span>
+            <svg class="chevron flex-shrink-0 ml-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="px-6 pb-5 pt-1 text-muted text-sm border-t border-gray-100" style="line-height:1.78;">
+            O diagnóstico é feito por meio de avaliação clínica detalhada e exames de imagem, principalmente o raio-x. A consulta é o momento de entender sua história e definir o melhor caminho.
+          </div>
+        </details>
+
+        <details class="rounded-lg border border-gray-100 shadow-card overflow-hidden">
+          <summary class="flex items-center justify-between px-6 py-5 font-medium text-dark text-sm select-none hover:bg-body transition-colors duration-150">
+            <span>O que é o protocolo WALANT?</span>
+            <svg class="chevron flex-shrink-0 ml-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="px-6 pb-5 pt-1 text-muted text-sm border-t border-gray-100" style="line-height:1.78;">
+            É uma técnica de cirurgia da mão realizada com o paciente acordado, usando apenas anestesia local, sem anestesia geral nem garrote. A indicação depende de cada caso.
+          </div>
+        </details>
+
+        <details class="rounded-lg border border-gray-100 shadow-card overflow-hidden">
+          <summary class="flex items-center justify-between px-6 py-5 font-medium text-dark text-sm select-none hover:bg-body transition-colors duration-150">
+            <span>Quanto tempo dura a consulta?</span>
+            <svg class="chevron flex-shrink-0 ml-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="px-6 pb-5 pt-1 text-muted text-sm border-t border-gray-100" style="line-height:1.78;">
+            A primeira consulta tem duração ampliada para que possamos conversar com calma, examinar e avaliar seus exames de imagem.
+          </div>
+        </details>
+
+        <details class="rounded-lg border border-gray-100 shadow-card overflow-hidden">
+          <summary class="flex items-center justify-between px-6 py-5 font-medium text-dark text-sm select-none hover:bg-body transition-colors duration-150">
+            <span>Vocês atendem por reembolso?</span>
+            <svg class="chevron flex-shrink-0 ml-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="px-6 pb-5 pt-1 text-muted text-sm border-t border-gray-100" style="line-height:1.78;">
+            Sim. Atendemos como particular e nossa equipe auxilia no processo de solicitação de reembolso junto ao seu plano de saúde.
+          </div>
+        </details>
+
+        <details class="rounded-lg border border-gray-100 shadow-card overflow-hidden">
+          <summary class="flex items-center justify-between px-6 py-5 font-medium text-dark text-sm select-none hover:bg-body transition-colors duration-150">
+            <span>Atendem pacientes de outras cidades?</span>
+            <svg class="chevron flex-shrink-0 ml-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="px-6 pb-5 pt-1 text-muted text-sm border-t border-gray-100" style="line-height:1.78;">
+            Sim. Recebemos pacientes de Londrina, região metropolitana e cidades do Norte do Paraná.
+          </div>
+        </details>
+
+        <details class="rounded-lg border border-gray-100 shadow-card overflow-hidden">
+          <summary class="flex items-center justify-between px-6 py-5 font-medium text-dark text-sm select-none hover:bg-body transition-colors duration-150">
+            <span>Como agendar?</span>
+            <svg class="chevron flex-shrink-0 ml-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3d55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="px-6 pb-5 pt-1 text-muted text-sm border-t border-gray-100" style="line-height:1.78;">
+            O agendamento é feito pelo WhatsApp (43) 98825-7622 ou pelo formulário desta página. Nossa equipe entrará em contato para confirmar.
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       11. CTA FINAL + FORMULÁRIO
+  ======================================================== -->
+  <section id="contato" class="relative py-16 lg:py-24 overflow-hidden"
+           style="background-color:#142c3e;">
+    <!-- Depth gradient -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
+         style="background: radial-gradient(ellipse 70% 50% at 20% 50%, rgba(30,61,85,0.7) 0%, transparent 70%);"></div>
+
+    <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div>
+          <div class="acc-bar mx-auto" style="background:#b8935a;"></div>
+          <h2 class="font-serif text-white text-3xl sm:text-4xl lg:text-5xl font-bold mb-4"
+              style="letter-spacing:-0.02em; line-height:1.25;">
+            Pronto para entender o que está acontecendo com sua mão?
+          </h2>
+          <p class="italic text-base mb-8" style="line-height:1.75; color:rgba(255,255,255,0.75);">
+            Agende uma avaliação com o Dr. Guilherme Ogawa na Clínica OMN em Londrina.
+          </p>
+
+          <a href="https://wa.me/5543988257622" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-3 font-medium px-7 py-4 rounded-md text-white text-sm lg:text-base mb-8"
+             style="background-color:#25D366; transition:background-color 0.15s ease, transform 0.1s ease;"
+             onmouseover="this.style.backgroundColor='#1ea855'"
+             onmouseout="this.style.backgroundColor='#25D366'"
+             onmousedown="this.style.transform='scale(0.97)'"
+             onmouseup="this.style.transform='scale(1)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Agendar pelo WhatsApp — (43) 98825-7622
+          </a>
+
+          <ul class="space-y-3 inline-flex flex-col items-start mt-2">
+            <li class="flex gap-3 items-center text-sm" style="color:rgba(255,255,255,0.80);">
+              <svg class="flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Resposta rápida no horário comercial
+            </li>
+            <li class="flex gap-3 items-center text-sm" style="color:rgba(255,255,255,0.80);">
+              <svg class="flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Equipe pronta para tirar dúvidas
+            </li>
+            <li class="flex gap-3 items-center text-sm" style="color:rgba(255,255,255,0.80);">
+              <svg class="flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8935a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Atendimento acolhedor e individualizado
+            </li>
+          </ul>
+        </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       12. FOOTER
+  ======================================================== -->
+  <footer id="footer" class="py-12" style="background-color:#1a1e22;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-10">
+
+        <!-- Col 1 — Identificação -->
+        <div>
+          <p class="font-serif text-white text-lg font-semibold mb-1">Dr. Guilherme Ogawa</p>
+          <p class="text-sm mb-4" style="color:rgba(255,255,255,0.50);">Cirurgião de Mão</p>
+          <p class="text-xs leading-relaxed" style="color:rgba(255,255,255,0.40); line-height:1.7;">
+            CRM-PR XXXXX<br>
+            RQE 24943 (Cirurgia da Mão)<br>
+            RQE 24606 (Ortopedia e Traumatologia)
+          </p>
+        </div>
+
+        <!-- Col 2 — Contato -->
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest mb-4" style="color:rgba(255,255,255,0.35); letter-spacing:0.12em;">Contato</p>
+          <address class="not-italic space-y-2">
+            <p class="text-sm" style="color:rgba(255,255,255,0.65); line-height:1.7;">
+              Rua Adhemar Pereira de Barros, 1500<br>
+              Bela Suíça — Londrina-PR
+            </p>
+            <p class="text-sm" style="color:rgba(255,255,255,0.65);">(43) 3322-4519</p>
+            <p class="text-sm" style="color:rgba(255,255,255,0.65);">
+              <a href="https://wa.me/5543988257622" class="hover:text-accent transition-colors duration-150">(43) 98825-7622</a>
+            </p>
+          </address>
+          <!-- Redes sociais -->
+          <div class="flex gap-3 mt-5">
+            <a href="https://instagram.com/drguilhermeogawa" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Dr. Guilherme Ogawa"
+               class="w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150"
+               style="background:rgba(255,255,255,0.10);"
+               onmouseover="this.style.backgroundColor='#b8935a'"
+               onmouseout="this.style.backgroundColor='rgba(255,255,255,0.10)'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="https://facebook.com/drguilhermeogawa" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Dr. Guilherme Ogawa"
+               class="w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150"
+               style="background:rgba(255,255,255,0.10);"
+               onmouseover="this.style.backgroundColor='#b8935a'"
+               onmouseout="this.style.backgroundColor='rgba(255,255,255,0.10)'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+            <a href="https://youtube.com/@guilhermeogawa4370" target="_blank" rel="noopener noreferrer" aria-label="YouTube do Dr. Guilherme Ogawa"
+               class="w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150"
+               style="background:rgba(255,255,255,0.10);"
+               onmouseover="this.style.backgroundColor='#b8935a'"
+               onmouseout="this.style.backgroundColor='rgba(255,255,255,0.10)'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                <path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#1a1e22"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 3 — Navegação -->
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest mb-4" style="color:rgba(255,255,255,0.35); letter-spacing:0.12em;">Navegação</p>
+          <nav class="space-y-2">
+            <a href="#sintomas"   class="block text-sm transition-colors duration-150" style="color:rgba(255,255,255,0.60);" onmouseover="this.style.color='#b8935a'" onmouseout="this.style.color='rgba(255,255,255,0.60)'">Sintomas</a>
+            <a href="#rizartrose" class="block text-sm transition-colors duration-150" style="color:rgba(255,255,255,0.60);" onmouseover="this.style.color='#b8935a'" onmouseout="this.style.color='rgba(255,255,255,0.60)'">O que é Rizartrose</a>
+            <a href="#sobre"      class="block text-sm transition-colors duration-150" style="color:rgba(255,255,255,0.60);" onmouseover="this.style.color='#b8935a'" onmouseout="this.style.color='rgba(255,255,255,0.60)'">Sobre o Dr. Ogawa</a>
+            <a href="#tratamento" class="block text-sm transition-colors duration-150" style="color:rgba(255,255,255,0.60);" onmouseover="this.style.color='#b8935a'" onmouseout="this.style.color='rgba(255,255,255,0.60)'">Tratamento</a>
+            <a href="#walant"     class="block text-sm transition-colors duration-150" style="color:rgba(255,255,255,0.60);" onmouseover="this.style.color='#b8935a'" onmouseout="this.style.color='rgba(255,255,255,0.60)'">Protocolo WALANT</a>
+            <a href="#clinica"    class="block text-sm transition-colors duration-150" style="color:rgba(255,255,255,0.60);" onmouseover="this.style.color='#b8935a'" onmouseout="this.style.color='rgba(255,255,255,0.60)'">Clínica OMN</a>
+            <a href="#reembolso"  class="block text-sm transition-colors duration-150" style="color:rgba(255,255,255,0.60);" onmouseover="this.style.color='#b8935a'" onmouseout="this.style.color='rgba(255,255,255,0.60)'">Reembolso</a>
+            <a href="#faq"        class="block text-sm transition-colors duration-150" style="color:rgba(255,255,255,0.60);" onmouseover="this.style.color='#b8935a'" onmouseout="this.style.color='rgba(255,255,255,0.60)'">Perguntas Frequentes</a>
+            <a href="#contato"    class="block text-sm transition-colors duration-150" style="color:rgba(255,255,255,0.60);" onmouseover="this.style.color='#b8935a'" onmouseout="this.style.color='rgba(255,255,255,0.60)'">Contato</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t pt-8 text-center space-y-2" style="border-color:rgba(255,255,255,0.08);">
+        <p class="text-xs italic" style="color:rgba(255,255,255,0.40); line-height:1.7;">
+          As informações deste site têm caráter educativo e não substituem a consulta médica presencial.
+        </p>
+        <p class="text-xs" style="color:rgba(255,255,255,0.30);">
+          © 2026 Dr. Guilherme Ogawa. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       SCRIPTS
+  ======================================================== -->
+
+</body>
+</html>

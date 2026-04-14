@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:guilhermeogawa.com.br)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill /PID 13708 /F)",
+      "Bash(cmd /c \"taskkill /PID 13708 /F\")",
+      "Bash(cmd /c \"taskkill /F /IM node.exe\")",
+      "Bash(powershell -Command \"Stop-Process -Id 13708 -Force\")",
+      "Bash(node serve.mjs)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:3000/images/Image%201%20-%20Hero%20Section.webp\")"
+    ]
+  }
+}
